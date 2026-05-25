@@ -1,0 +1,54 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default-deny Catch-all Gate (1st Layer Security)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Primitives for Zero-Trust Validation
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Individual Patient User Nodes
+    match /users/{userId} {
+      allow get, create, update: if isOwner(userId) && isValidId(userId);
+      allow delete: if false; // Users cannot delete their entire core accounts directly here
+
+      // Subcollection for Growth Records
+      match /growthRecords/{recordId} {
+        allow read, write: if isOwner(userId) && isValidId(recordId);
+      }
+
+      // Subcollection for Vaccines Status
+      match /vaccines/{vaccineId} {
+        allow read, write: if isOwner(userId) && isValidId(vaccineId);
+      }
+
+      // Subcollection for Milestone Tracking
+      match /milestones/{milestoneId} {
+        allow read, write: if isOwner(userId) && isValidId(milestoneId);
+      }
+
+      // Subcollection for Feeding Logs (Milk Intakes)
+      match /milkIntakes/{intakeId} {
+        allow read, write: if isOwner(userId) && isValidId(intakeId);
+      }
+
+      // Subcollection for Custom MPASI Recipes
+      match /recipes/{recipeId} {
+        allow read, write: if isOwner(userId) && isValidId(recipeId);
+      }
+    }
+  }
+}

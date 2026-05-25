@@ -1,0 +1,8 @@
+{
+  "name": "KMS Pintar - Pendeteksi Tumbuh Kembang & Game Bayi",
+  "description": "Dashboard interaktif KIA/KMS dengan grafik pemantau tumbuh kembang standar WHO, simulasi asuh bayi ala Tamagotchi, jadwal imunisasi IDAI, catatan MPASI, serta asisten AI pediatrik pintar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

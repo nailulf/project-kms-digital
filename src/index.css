@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-retro: "Press Start 2P", monospace;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Fallback & Custom Utility Classes for the Pixel/Tamagotchi Theme */
+.pixel-border {
+  border: 4px solid #333;
+  box-shadow: 4px 4px 0px #333;
+}
+
+.pixel-border-sm {
+  border: 2px solid #333;
+  box-shadow: 2px 2px 0px #333;
+}
+
+.pixel-border-lg {
+  border: 6px solid #333;
+  box-shadow: 6px 6px 0px #333;
+}
+
+.pixel-btn {
+  background: #FFB347;
+  border: 3px solid #333;
+  box-shadow: 3px 3px 0px #333;
+  padding: 10px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-family: var(--font-display), sans-serif;
+  transition: all 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pixel-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #333;
+}
+
+.pixel-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px #333;
+}
+
+.stat-card {
+  background: #FFFFFF;
+  border: 3px solid #333;
+  box-shadow: 3px 3px 0px #333;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0px #333;
+}
+
+.chart-container {
+  background: #FFF;
+  border: 3px solid #333;
+  position: relative;
+  padding: 16px;
+  box-shadow: 4px 4px 0px #333;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #A8E6CF;
+  border-right: 3px solid #333;
+}
+
+.handheld-screen {
+  background: #E0F2F1;
+  border: 6px solid #333;
+  box-shadow: inset 4px 4px 0px rgba(0,0,0,0.1), 4px 4px 0px #333;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Vintage Screen scanlines */
+.handheld-screen::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.08) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Keyframes for floating tamagotchi action animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-12px) scaleY(0.9); }
+}
+
+@keyframes spin-pixel {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(90deg); }
+  50% { transform: rotate(180deg); }
+  75% { transform: rotate(270deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pixel-bounce {
+  animation: bounce-slow 1.5s ease-in-out infinite;
+}
+
+/* Custom retro scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: #FDF6EC;
+  border-left: 3px solid #333;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFB347;
+  border: 3px solid #333;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF9312;
+}
+
+/* Custom styling for the charts with clean monospace font */
+.recharts-text {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 10px !important;
+  font-weight: bold !important;
+}

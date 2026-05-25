@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile containing baby info and gamified stats",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Unique identifier of the user matching Firebase Auth UID"
+        },
+        "baby": {
+          "type": "object",
+          "description": "Baby characteristics",
+          "properties": {
+            "name": { "type": "string" },
+            "birthdate": { "type": "string" },
+            "gender": { "type": "string", "enum": ["boy", "girl"] },
+            "avatarIcon": { "type": "string" }
+          },
+          "required": ["name", "birthdate", "gender", "avatarIcon"]
+        },
+        "gameStats": {
+          "type": "object",
+          "description": "Gamification stats for caregiver/parent",
+          "properties": {
+            "exp": { "type": "number" },
+            "level": { "type": "number" },
+            "health": { "type": "number" },
+            "happiness": { "type": "number" },
+            "lastInteraction": { "type": "string" }
+          },
+          "required": ["exp", "level", "health", "happiness", "lastInteraction"]
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "baby", "gameStats"]
+    },
+    "GrowthRecord": {
+      "title": "Growth Record",
+      "description": "Infant growth tracking recording weight, height, head circumference",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "ageMonths": { "type": "number" },
+        "weight": { "type": "number" },
+        "length": { "type": "number" },
+        "headCirc": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "date", "ageMonths", "weight", "length", "headCirc"]
+    },
+    "VaccineItem": {
+      "title": "Vaccine Status",
+      "description": "Immunization compliance tracking per user's baby",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "ageMonths": { "type": "number" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["compulsory", "recommended"] },
+        "completed": { "type": "boolean" },
+        "completedDate": { "type": "string" }
+      },
+      "required": ["id", "name", "ageMonths", "description", "type", "completed"]
+    },
+    "MilestoneItem": {
+      "title": "Milestone Item",
+      "description": "Tracking motoric, language or social milestones achieved by the baby",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ageMonths": { "type": "number" },
+        "category": { "type": "string", "enum": ["gross_motor", "fine_motor", "language", "social"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "completed": { "type": "boolean" }
+      },
+      "required": ["id", "ageMonths", "category", "title", "description", "completed"]
+    },
+    "MilkIntake": {
+      "title": "Milk Feeding Intake",
+      "description": "Every single feeding feed record (breastmilk, formula, etc.)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "type": { "type": "string", "enum": ["breast_milk", "formula", "pumped_milk"] },
+        "amount": { "type": "number" },
+        "duration": { "type": "number" },
+        "side": { "type": "string", "enum": ["left", "right", "both"] }
+      },
+      "required": ["id", "date", "time", "type"]
+    },
+    "MPASIRecipe": {
+      "title": "MPASI Recipe",
+      "description": "Custom healthy MPASI food recipes compiled or entered by the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "ageMonths": { "type": "number" },
+        "texture": { "type": "string" },
+        "ingredients": { "type": "array", "items": { "type": "string" } },
+        "instructions": { "type": "array", "items": { "type": "string" } },
+        "nutritionValue": { "type": "string" },
+        "isCustom": { "type": "boolean" }
+      },
+      "required": ["id", "name", "ageMonths", "texture", "ingredients", "instructions", "nutritionValue"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual parent user dashboard node"
+    },
+    "/users/{userId}/growthRecords/{recordId}": {
+      "schema": "GrowthRecord",
+      "description": "A subcollection for the baby's regular general growth measurements"
+    },
+    "/users/{userId}/vaccines/{vaccineId}": {
+      "schema": "VaccineItem",
+      "description": "A subcollection for personalized immunizations tracking and state status"
+    },
+    "/users/{userId}/milestones/{milestoneId}": {
+      "schema": "MilestoneItem",
+      "description": "A subcollection of developmental milestone checkboxes"
+    },
+    "/users/{userId}/milkIntakes/{intakeId}": {
+      "schema": "MilkIntake",
+      "description": "A subcollection tracking nursing or feeds"
+    },
+    "/users/{userId}/recipes/{recipeId}": {
+      "schema": "MPASIRecipe",
+      "description": "Custom recipes added by parents manually"
+    }
+  }
+}
